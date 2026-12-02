@@ -1,0 +1,34 @@
+CONFIG_IDF_TARGET="esp32s3"
+
+# Board: ESP32-S3 N16R8 (16 MB quad flash, 8 MB octal PSRAM)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+
+# Native USB (GPIO19/20) is taken by the USB host, so the console goes
+# to UART0, which is wired to the CH343 bridge on the "UART" USB-C port.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# Bigger TCP receive window: lets the Mac push a job faster.
+CONFIG_LWIP_TCP_WND_DEFAULT=32768
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=32
+
+# OTA: two 4 MB app slots (see partitions.csv). With rollback on, an updated
+# image that does not get back onto Wi-Fi within 5 minutes is replaced by the
+# previous one. Rollback lives in the bootloader: it only takes effect after
+# a flash over the cable, not via OTA.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE is not set
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Multifunction printers (printer + scanner) have long configuration descriptors;
+# the 256-byte default can make enumeration fail.
+CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=1024
+
+# The native USB pins belong to the USB host, not a secondary console.
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y

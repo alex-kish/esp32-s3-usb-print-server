@@ -1,0 +1,44 @@
+menu "Print server"
+
+    config PS_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            Name of the Wi-Fi network to join (2.4 GHz).
+
+    config PS_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config PS_HOSTNAME
+        string "Hostname (mDNS, without .local)"
+        default "usb-printer"
+
+    config PS_RAW_PORT
+        int "RAW / JetDirect TCP port"
+        default 9100
+
+    config PS_BUFFER_KB
+        int "Job buffer size in PSRAM (KB)"
+        default 4096
+        range 64 7168
+        help
+            Data received from the network is buffered here before it is
+            sent to the printer, so the computer can hand off a job faster
+            than the printer prints it.
+
+    config PS_OTA_PASSWORD
+        string "Password for OTA upload and reboot (empty = none)"
+        default ""
+        help
+            Admin password. If set, POST /ota and /reboot require the header
+            "X-Password: <password>", and changing Wi-Fi on /setup asks for it.
+            It is also the WPA2 key of the setup access point, so use 8-63
+            characters; otherwise the setup access point stays off. Changing
+            Wi-Fi from /setup is disabled while this is empty.
+
+    config PS_LED_GPIO
+        int "RGB status LED (WS2812) GPIO"
+        default 48
+
+endmenu
